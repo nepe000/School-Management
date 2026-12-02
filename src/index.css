@@ -1,0 +1,378 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+.header {
+  width: 100%;
+  padding: 14px 24px;
+  background-color: #ffffff;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.main-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.main-header nav a {
+  text-decoration: none;
+  color: #4e6484;
+  font-size: 16px;
+  font-weight: 500;
+  padding: 8px 12px;
+  border-radius: 6px;
+  transition: 0.3s ease;
+}
+
+.main-header nav a:hover {
+  background-color: #e2e8f0;
+  color: #0f172a;
+}
+.login-form-main {
+  width: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 100vh;
+}
+.main-heading h1 {
+  font-size: 40px;
+  color: black;
+  font-family: "Franklin Gothic Medium", "Arial Narrow", Arial, sans-serif;
+}
+.sub-heading {
+  color: grey;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.main-form {
+  width: 360px;
+  max-width: 100%;
+  margin-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 28px;
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.inner-form {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  align-items: center;
+  text-align: center;
+}
+.inner-form h1 {
+  font-size: 22px;
+  font-weight: 600;
+}
+.inner-form p {
+  font-size: 13px;
+  color: grey;
+}
+
+.main-email,
+.main-password {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.main-form label {
+  font-size: 14px;
+  font-weight: 500;
+}
+.main-form input {
+  width: 100%;
+  padding: 10px 12px;
+  font-size: 14px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  outline: none;
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+.main-form input:focus {
+  border-color: #2f6f94;
+  box-shadow: 0 0 0 3px rgba(11, 84, 126, 0.15);
+}
+
+.fyp-section {
+  text-align: right;
+}
+.fyp-section a {
+  font-size: 13px;
+  color: #206289;
+  text-decoration: none;
+}
+.fyp-section a:hover {
+  text-decoration: underline;
+}
+
+.button button {
+  width: 100%;
+  padding: 10px;
+  font-size: 15px;
+  font-weight: 500;
+  color: #fff;
+  background-color: #2f6f94;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+.button button:hover {
+  background-color: #285f80;
+}
+.logo {
+  width: 56px;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 26px;
+  color: #fff;
+  background-color: #2f6f94;
+  border-radius: 14px;
+  box-shadow: 0 4px 12px rgba(47, 111, 148, 0.3);
+}
+
+.login-button,
+.logout-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  font-size: 15px;
+  font-weight: 500;
+  border-radius: 6px;
+  cursor: pointer;
+  transition:
+    background-color 0.2s,
+    color 0.2s,
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+
+.actual-icon {
+  font-size: 18px;
+}
+.header-buttons {
+  display: flex;
+  gap: 10px;
+}
+
+.login-button,
+.logout-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  font-size: 13px;
+  font-weight: 500;
+  border-radius: 6px;
+  cursor: pointer;
+  transition:
+    background-color 0.2s,
+    color 0.2s,
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+
+.actual-icon {
+  font-size: 15px;
+}
+.login-button {
+  color: #fff;
+  background-color: #2f6f94;
+  border: 1px solid #2f6f94;
+}
+.login-button:hover {
+  background-color: #285f80;
+  border-color: #285f80;
+}
+
+.logout-button {
+  color: #334155;
+  background-color: white;
+  border: 1px solid #c7d1de;
+}
+.logout-button:hover {
+  color: white;
+  background-color: red;
+  border-color: red;
+}
+
+.error-message {
+  color: rgb(159, 9, 9);
+}
+
+.password-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.password-wrapper input {
+  padding-right: 40px;
+}
+
+.toggle-button {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  font-size: 16px;
+  color: #64748b;
+  background: transparent;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.toggle-button:hover {
+  color: #2f6f94;
+  background-color: #f1f5f9;
+}
+
+.toggle-button:focus-visible {
+  outline: 2px solid #2f6f94;
+  outline-offset: 1px;
+}
+
+.side-bar {
+  display: flex;
+  flex-direction: column;
+  width: 210px;
+  height: calc(100vh - 70px);
+  padding: 16px 12px;
+  background-color: white;
+  border-right: 1px solid lightgrey;
+  flex-shrink: 0;
+}
+
+.side-links {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+}
+
+.side-bottom {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid lightgrey;
+  padding-top: 10px;
+  margin-top: auto;
+}
+
+.side-bar a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  font-size: 14px;
+  text-decoration: none;
+  color: grey;
+  border-radius: 8px;
+  border-right: 3px solid transparent;
+  transition: 0.2s;
+}
+
+.side-bar a:hover {
+  background-color: whitesmoke;
+  color: black;
+}
+
+.side-bar a.active {
+  background-color: lightcyan;
+  color: teal;
+  font-weight: 500;
+  border-right: 3px solid teal;
+}
+
+.header-logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 18px;
+  font-weight: 700;
+  color: #2f6f94;
+}
+
+.side-icon {
+  font-size: 22px;
+}
+
+.app-layout {
+  display: flex;
+}
+
+.main-content {
+  flex-grow: 1;
+  min-width: 0;
+}
+
+.header-icons-div {
+  display: flex;
+  gap: 18px;
+  align-items: center;
+}
+
+.home-div a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  background-color: #f1f5f9;
+  color: #64748b;
+  border-radius: 8px;
+  text-decoration: none;
+  transition: 0.2s ease;
+}
+
+.home-div a:hover {
+  background-color: #e2e8f0;
+  color: #2f6f94;
+}
+.navigate-button {
+  padding: 9px 16px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #2f6f94;
+  background-color: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 7px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  margin: 20px auto;
+}
+
+.navigate-button:hover {
+  background-color: #f1f5f9;
+  border-color: #2f6f94;
+  color: #285f80;
+  box-shadow: 0 2px 5px rgba(47, 111, 148, 0.12);
+}
+.initial-div {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+}
