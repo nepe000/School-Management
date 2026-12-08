@@ -1,57 +1,43 @@
 import { useState } from "react";
 import { useContext } from "react";
 import { AuthContext } from "../context/authcontext";
-import { Link, useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 import { FaGraduationCap, FaEye, FaEyeSlash } from "react-icons/fa";
 
 const Login = () => {
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
-
   const [error, setError] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const auth = useContext(AuthContext);
-  const { login } = auth;
+  const { login, mockUser } = auth;
 
-  const navigate = useNavigate();
-
-  const handleEmailChange = (e) => {
-    setEmail(e.target.value);
-  };
-  const handlePasswordChange = (e) => {
-    setPassword(e.target.value);
-  };
-
-  const mockUser = {
-    email: "nsujal806@gmail.com",
-    password: "12345!Aa",
-  };
   const handleSubmit = (e) => {
     e.preventDefault();
-    debugger;
+    const formData = new FormData(e.target);
+    const email = formData.get("email");
+    const password = formData.get("password");
+
+    const regex =
+      /^(?=.*[A-Z])(?=.*[a-z])(?=.*\d)(?=.*[!@#$%^&*])[A-Za-z\d!@#$%^&*]{8,}$/;
+    const isPasswordValid = regex.test(password);
+
     if (!isPasswordValid) {
       return setError(
         "Invalid Password, Password must be at least 8 characters long and include an uppercase letter, a lowercase letter, a number, and a special character",
       );
     }
-    if (mockUser.email !== email) {
-      return setError("This users email  isnt recognized");
+    if (email !== mockUser.email) {
+      return setError("The email is invalid");
     }
-    if (mockUser.password !== password) {
-      return setError("This users password  isnt recognized");
+    if (password !== mockUser.password) {
+      return setError("The password is invalid");
     }
 
     setError("");
     const mockToken = "mock-jwt-token-123";
 
-    login({ token: mockToken });
-
-    navigate("/assignments");
+    login({ token: mockToken, email: email });
   };
 
-  const regex =
-    /^(?=.*[A-Z])(?=.*[a-z])(?=.*\d)(?=.*[!@#$%^&*])[A-Za-z\d!@#$%^&*]{8,}$/;
-  const isPasswordValid = regex.test(password);
   return (
     <>
       <div className="login-form-main">
@@ -71,21 +57,13 @@ const Login = () => {
           </div>
           <div className="main-email">
             <label htmlFor="email">Email</label>
-            <input
-              onChange={handleEmailChange}
-              value={email}
-              type="email"
-              id="email"
-              name="email"
-            />
+            <input type="email" id="email" name="email" />
           </div>
           <div className="main-password">
             <label htmlFor="password">Password</label>
-            <div></div>
+
             <div className="password-wrapper">
               <input
-                onChange={handlePasswordChange}
-                value={password}
                 type={showPassword ? "text" : "password"}
                 id="password"
                 name="password"
@@ -94,7 +72,7 @@ const Login = () => {
                 className="toggle-button"
                 type="button"
                 onClick={() => setShowPassword(!showPassword)}
-                aria-label={showPassword ? "Hide password" : "Show password"}
+                label={showPassword ? "Hide password" : "Show password"}
               >
                 {showPassword ? <FaEyeSlash /> : <FaEye />}
               </button>
