@@ -16,14 +16,14 @@ const App = () => {
   return (
     <BrowserRouter>
       <AuthProvider>
-        <Routes element={<ProtectedRoutes />}>
+        <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/home" element={<Home />} />
           <Route element={<PublicRoutes />}>
             <Route path="/login" element={<Login />} />
           </Route>
 
-          <Route>
+          <Route element={<ProtectedRoutes />}>
             <Route element={<AppLayout />}>
               <Route path="/assignments" element={<Assignment />} />
               <Route path="/dashboard" element={<Dashboard />} />
